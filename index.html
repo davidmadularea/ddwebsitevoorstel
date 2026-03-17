@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DD1852 — Discendo Discimus Den Haag</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & VARIABLES ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream: #f5f0e8; --dark: #1a1a14; --gold: #c8a84b; --gold-light: #e8c97a;
+  --text: #2a2a20; --muted: #6b6b58; --border: rgba(26,26,20,0.11); --white: #ffffff;
+}
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); font-size: 15px; line-height: 1.6; min-width: 900px; }
+
+/* ── NAV ── */
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 64px; background: var(--dark);
+  position: sticky; top: 0; z-index: 200;
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer; }
+.logo-mark { width: 34px; height: 34px; background: var(--gold); display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 4px; border-radius: 4px; }
+.logo-sq { background: var(--dark); border-radius: 1px; }
+.logo-sq.l { background: var(--cream); }
+.logo-text { font-family: 'Playfair Display', serif; color: #fff; font-size: 17px; font-weight: 700; }
+.logo-sub { color: var(--gold); font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; display: block; line-height: 1; margin-top: 1px; }
+.nav-links { display: flex; gap: 4px; list-style: none; align-items: center; }
+.nav-links a {
+  color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13px;
+  padding: 6px 12px; border-radius: 4px; cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,0.07); }
+.nav-links a.active { color: #fff; }
+.nav-cta { background: var(--gold) !important; color: var(--dark) !important; font-weight: 500 !important; border-radius: 4px; }
+.nav-cta:hover { background: var(--gold-light) !important; }
+
+/* ── PAGE SYSTEM ── */
+.page { display: none; }
+.page.on { display: block; }
+
+/* ── SHARED COMPONENTS ── */
+.page-hero { background: var(--dark); padding: 56px 48px 48px; position: relative; overflow: hidden; }
+.yr-bg { position: absolute; right: -10px; bottom: -30px; font-family: 'Playfair Display', serif; font-size: 220px; font-weight: 900; color: rgba(255,255,255,0.025); line-height: 1; pointer-events: none; letter-spacing: -8px; }
+.ptag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; font-weight: 500; }
+.ptitle { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 900; color: #fff; line-height: 1.05; margin-bottom: 12px; }
+.pdesc { color: rgba(255,255,255,0.45); font-size: 14px; max-width: 560px; line-height: 1.75; }
+.sh { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--dark); padding-bottom: 10px; border-bottom: 1.5px solid var(--dark); margin-bottom: 20px; display: flex; align-items: baseline; justify-content: space-between; }
+.sh small { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--muted); font-weight: 400; }
+.sh a, .sh button { font-family: 'DM Sans', sans-serif; font-size: 11px; color: var(--gold); text-decoration: none; letter-spacing: 1px; text-transform: uppercase; font-weight: 500; background: none; border: none; cursor: pointer; }
+.btn-g { background: var(--gold); color: var(--dark); padding: 10px 22px; border-radius: 4px; font-size: 13px; font-weight: 500; border: none; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.15s; font-family: 'DM Sans', sans-serif; }
+.btn-g:hover { background: var(--gold-light); }
+.btn-o { border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.75); padding: 10px 22px; border-radius: 4px; font-size: 13px; background: none; cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
+.btn-o:hover { border-color: var(--gold); color: var(--gold); }
+.tab-bar { background: #f0ebe0; border-bottom: 2px solid rgba(26,26,20,0.12); display: flex; padding: 0 48px; }
+.ctab { background: none; border: none; border-bottom: 3px solid transparent; color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; padding: 13px 22px; cursor: pointer; transition: color 0.15s, border-color 0.15s; margin-bottom: -2px; }
+.ctab:hover { color: var(--text); }
+.ctab.on { color: var(--dark); border-bottom-color: var(--gold); }
+.view { display: none; }
+.view.on { display: block; }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 40px 48px 64px; }
+.two-col { display: grid; grid-template-columns: 1fr 300px; gap: 36px; }
+.three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.two-col-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; }
+.scard { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 20px 22px; margin-bottom: 18px; }
+.scard-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: baseline; }
+.scard-title a { font-family: 'DM Sans', sans-serif; font-size: 10px; color: var(--gold); text-decoration: none; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+.irow { display: flex; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; align-items: flex-start; }
+.irow:last-child { border-bottom: none; }
+.irow-lbl { color: var(--muted); width: 100px; flex-shrink: 0; font-size: 12px; }
+.irow-val { color: var(--text); font-weight: 500; font-size: 12px; }
+.tag { font-size: 10px; padding: 3px 9px; border-radius: 3px; font-weight: 500; white-space: nowrap; }
+.tag-open { background: rgba(42,130,74,0.1); color: #1a6030; }
+.tag-urgent { background: rgba(180,50,30,0.1); color: #8a2010; }
+.tag-gold { background: rgba(200,168,75,0.12); color: #907020; }
+.tag-blue { background: rgba(26,26,150,0.08); color: #1a1a80; }
+.tag-tech { background: rgba(100,50,150,0.08); color: #502080; }
+.note { margin-top: 12px; padding: 10px 14px; background: rgba(200,168,75,0.07); border: 1px solid rgba(200,168,75,0.18); border-radius: 6px; font-size: 12px; color: var(--muted); }
+.note a { color: var(--gold); }
+.iframe-top { display: flex; align-items: center; justify-content: space-between; background: var(--white); border: 1px solid var(--border); border-bottom: none; border-radius: 8px 8px 0 0; padding: 10px 18px; font-size: 13px; }
+.iframe-top strong { color: var(--text); }
+.iframe-box { border: 1px solid var(--border); border-radius: 0 0 8px 8px; overflow: hidden; margin-bottom: 12px; }
+.iframe-box iframe { display: block; width: 100%; height: 650px; border: none; }
+.ext-link { font-size: 11px; color: var(--gold); text-decoration: none; border: 1px solid rgba(200,168,75,0.3); padding: 4px 10px; border-radius: 4px; }
+footer { background: var(--dark); color: rgba(255,255,255,0.4); padding: 28px 48px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+footer strong { color: rgba(255,255,255,0.85); }
+.flinks { display: flex; gap: 20px; }
+.flinks a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 12px; transition: color 0.15s; }
+.flinks a:hover { color: var(--gold); }
+
+/* ── FORM COMPONENTS ── */
+.form-row { margin-bottom: 14px; }
+.form-row label { display: block; font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 5px; }
+.form-row input, .form-row textarea, .form-row select { width: 100%; background: var(--cream); border: 1px solid var(--border); border-radius: 5px; padding: 9px 12px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text); outline: none; transition: border-color 0.15s; }
+.form-row input:focus, .form-row textarea:focus, .form-row select:focus { border-color: var(--gold); }
+.form-row textarea { height: 110px; resize: vertical; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+
+/* ════════════════════════════════════
+   HOME PAGE
+════════════════════════════════════ */
+.hero { background: var(--dark); padding: 80px 48px 72px; position: relative; overflow: hidden; }
+.hero-year-bg { position: absolute; right: -10px; bottom: -30px; font-family: 'Playfair Display', serif; font-size: 260px; font-weight: 900; color: rgba(255,255,255,0.03); line-height: 1; pointer-events: none; letter-spacing: -10px; }
+.hero-grid { max-width: 1060px; margin: 0 auto; display: grid; grid-template-columns: 1fr 420px; gap: 56px; align-items: center; }
+.htag { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; font-weight: 500; }
+.htitle { font-family: 'Playfair Display', serif; font-size: 58px; font-weight: 900; color: #fff; line-height: 1.02; margin-bottom: 18px; }
+.htitle em { color: var(--gold); font-style: italic; }
+.hdesc { color: rgba(255,255,255,0.55); font-size: 15px; max-width: 380px; margin-bottom: 32px; line-height: 1.75; }
+.hbtns { display: flex; gap: 12px; }
+.t-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(200,168,75,0.25); border-radius: 10px; padding: 24px 28px; margin-bottom: 14px; }
+.t-eye { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; font-weight: 500; }
+.t-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.t-dates { font-size: 12px; color: rgba(255,255,255,0.35); margin-bottom: 18px; }
+.prog-row { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.35); margin-bottom: 5px; }
+.prog-track { height: 2px; background: rgba(255,255,255,0.08); border-radius: 2px; margin-bottom: 16px; }
+.prog-fill { height: 100%; background: var(--gold); border-radius: 2px; }
+.t-leader { display: flex; align-items: center; gap: 8px; }
+.t-crown { color: var(--gold); font-size: 13px; }
+.t-lname { color: #fff; font-size: 14px; font-weight: 500; }
+.t-score { color: var(--gold); font-size: 13px; margin-left: auto; }
+.mini-item { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.07); cursor: pointer; transition: opacity 0.15s; }
+.mini-item:last-child { border-bottom: none; }
+.mini-item:hover { opacity: 0.65; }
+.mini-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); margin-top: 8px; flex-shrink: 0; }
+.mini-d { font-size: 11px; color: rgba(255,255,255,0.28); }
+.mini-t { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.4; }
+.stats-bar { background: var(--gold); display: flex; }
+.stat { flex: 1; text-align: center; padding: 18px 0; border-right: 1px solid rgba(26,26,20,0.15); }
+.stat:last-child { border-right: none; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 900; color: var(--dark); line-height: 1; display: block; }
+.stat-lbl { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(26,26,20,0.55); margin-top: 3px; font-weight: 500; display: block; }
+.home-main { max-width: 1060px; margin: 0 auto; padding: 40px 48px; display: grid; grid-template-columns: 1fr 300px; gap: 36px; }
+.news-row { display: grid; grid-template-columns: 52px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--border); cursor: pointer; transition: opacity 0.15s; }
+.news-row:hover { opacity: 0.65; }
+.news-row:last-child { border-bottom: none; }
+.nday { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 900; color: var(--dark); line-height: 1; display: block; }
+.nmon { font-size: 9px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); font-weight: 500; display: block; }
+.ntitle { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 4px; line-height: 1.3; }
+.nexc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.r-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); }
+.r-row:last-child { border-bottom: none; }
+.r-pos { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; width: 18px; flex-shrink: 0; }
+.p1{color:#b8880a}.p2{color:#909090}.p3{color:#a06030}.px{color:var(--muted)}
+.r-name { flex: 1; font-size: 13px; font-weight: 500; }
+.r-badge { font-size: 10px; background: rgba(200,168,75,0.13); color: #907010; padding: 2px 6px; border-radius: 3px; font-weight: 500; }
+.r-elo { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; }
+.ag-row { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.ag-row:last-child { border-bottom: none; }
+.ag-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-top: 6px; flex-shrink: 0; }
+.ag-d { font-size: 11px; color: var(--muted); }
+.ag-n { font-size: 13px; font-weight: 500; }
+
+/* ════════════════════════════════════
+   COMPETITIE
+════════════════════════════════════ */
+.team-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 32px; }
+.team-card { background: var(--white); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; transition: box-shadow 0.15s; }
+.team-card:hover { box-shadow: 0 3px 14px rgba(26,26,20,0.08); }
+.tc-head { background: var(--dark); padding: 12px 16px; display: flex; justify-content: space-between; align-items: flex-start; }
+.tc-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: #fff; }
+.tc-kl { font-size: 10px; color: var(--gold); margin-top: 2px; }
+.tc-dag { font-size: 10px; color: rgba(255,255,255,0.4); text-align: right; }
+.tc-dag strong { color: rgba(255,255,255,0.65); display: block; font-size: 11px; }
+.tc-body { padding: 10px 16px; }
+.tc-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+.tc-row:last-child { border-bottom: none; }
+.tc-l { color: var(--muted); }
+.tc-v { font-weight: 500; }
+.tc-foot { padding: 10px 16px; border-top: 1px solid var(--border); display: flex; gap: 6px; }
+.btn-sm-g { flex: 1; text-align: center; font-size: 11px; font-weight: 500; padding: 6px; border-radius: 4px; text-decoration: none; background: var(--gold); color: var(--dark); transition: background 0.15s; }
+.btn-sm-g:hover { background: var(--gold-light); }
+.btn-sm-o { flex: 1; text-align: center; font-size: 11px; font-weight: 500; padding: 6px; border-radius: 4px; text-decoration: none; border: 1px solid var(--border); color: var(--muted); transition: all 0.15s; }
+.btn-sm-o:hover { border-color: var(--dark); color: var(--dark); }
+.intern-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+.ic { background: var(--white); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+.ic-top { padding: 14px 18px 11px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.ic-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 2px; }
+.ic-sub { font-size: 11px; color: var(--muted); }
+.ic-tag { font-size: 10px; background: rgba(200,168,75,0.1); color: #907020; padding: 3px 8px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; font-weight: 500; }
+.ic-body { padding: 12px 18px; }
+.ic-desc { font-size: 12px; color: var(--muted); line-height: 1.65; margin-bottom: 12px; }
+.ic-link { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; color: var(--gold); text-decoration: none; border: 1px solid rgba(200,168,75,0.3); padding: 5px 12px; border-radius: 4px; }
+.week-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--white); border: 1px solid var(--border); border-radius: 7px; overflow: hidden; margin-bottom: 12px; }
+.week-table thead tr { background: rgba(26,26,20,0.03); border-bottom: 1px solid var(--border); }
+.week-table th { padding: 9px 18px; text-align: left; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.week-table td { padding: 9px 18px; border-bottom: 1px solid var(--border); }
+.week-table tr:last-child td { border-bottom: none; }
+.week-table td:first-child { font-weight: 500; width: 120px; }
+.week-table td:not(:first-child) { color: var(--muted); }
+
+/* ════════════════════════════════════
+   RATING
+════════════════════════════════════ */
+.rating-hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+.meta-pill { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 10px 16px; text-align: right; margin-bottom: 8px; }
+.meta-pill-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.35); font-weight: 500; margin-bottom: 2px; }
+.meta-pill-val { font-size: 13px; color: rgba(255,255,255,0.75); font-weight: 500; }
+.meta-pill-val a { color: var(--gold); text-decoration: none; }
+
+/* ════════════════════════════════════
+   LEER SCHAKEN
+════════════════════════════════════ */
+.leer-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.level-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.lpill { border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.5); font-size: 12px; padding: 6px 14px; border-radius: 20px; cursor: pointer; transition: all 0.15s; background: none; font-family: 'DM Sans', sans-serif; }
+.lpill:hover, .lpill.on { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.3); color: #fff; }
+.lpill.on { border-color: var(--gold); color: var(--gold); }
+.feat { background: var(--dark); border-radius: 10px; display: grid; grid-template-columns: 1fr 380px; overflow: hidden; margin-bottom: 36px; }
+.feat-info { padding: 32px 36px; }
+.feat-eye { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; font-weight: 500; }
+.feat-title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 10px; }
+.feat-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; margin-bottom: 22px; }
+.feat-meta { display: flex; align-items: center; gap: 14px; }
+.feat-av { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: var(--dark); flex-shrink: 0; }
+.feat-who { font-size: 13px; color: rgba(255,255,255,0.65); }
+.feat-who strong { color: #fff; font-weight: 500; }
+.feat-lv { font-size: 10px; background: rgba(200,168,75,0.15); color: var(--gold); padding: 3px 10px; border-radius: 3px; }
+.feat-thumb { background: #111; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; }
+.feat-play { width: 56px; height: 56px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.15s; }
+.feat-thumb:hover .feat-play { transform: scale(1.08); }
+.play-tri { width: 0; height: 0; border-style: solid; border-width: 10px 0 10px 18px; border-color: transparent transparent transparent var(--dark); margin-left: 3px; }
+.feat-dur { position: absolute; bottom: 14px; right: 16px; font-size: 11px; color: rgba(255,255,255,0.4); background: rgba(0,0,0,0.5); padding: 2px 8px; border-radius: 3px; }
+.filters { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+.fb { background: none; border: 1px solid var(--border); border-radius: 20px; padding: 6px 16px; font-size: 12px; color: var(--muted); cursor: pointer; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
+.fb:hover { border-color: var(--dark); color: var(--dark); }
+.fb.on { background: var(--dark); color: #fff; border-color: var(--dark); }
+.vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 48px; }
+.vc { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; cursor: pointer; transition: transform 0.18s, box-shadow 0.18s; }
+.vc:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26,26,20,0.09); }
+.vthumb { position: relative; padding-bottom: 52%; background: var(--dark); overflow: hidden; }
+.vt-inner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.vplay { width: 40px; height: 40px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.15s; }
+.vc:hover .vplay { transform: scale(1.1); }
+.vplay-tri { width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 13px; border-color: transparent transparent transparent var(--dark); margin-left: 2px; }
+.vtopic { position: absolute; bottom: 8px; left: 10px; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+.vdur { position: absolute; bottom: 8px; right: 10px; font-size: 10px; color: rgba(255,255,255,0.4); background: rgba(0,0,0,0.35); padding: 1px 6px; border-radius: 2px; }
+.vinfo { padding: 14px 16px 16px; }
+.vlev { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; margin-bottom: 5px; }
+.lv-b{color:#3a9060}.lv-g{color:#c07818}.lv-e{color:#c03828}
+.vtitle { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 8px; line-height: 1.3; }
+.vinstr { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.iav { width: 18px; height: 18px; border-radius: 50%; background: rgba(200,168,75,0.2); display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 500; color: #a07828; flex-shrink: 0; }
+
+/* ════════════════════════════════════
+   TOERNOOIEN
+════════════════════════════════════ */
+.feat-tournament { background: var(--dark); border-radius: 10px; display: grid; grid-template-columns: 1fr 260px; overflow: hidden; margin-bottom: 32px; }
+.ft-info { padding: 28px 32px; }
+.ft-eye { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; font-weight: 500; }
+.ft-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.ft-dates { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 16px; }
+.ft-prog-label { display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,0.35); margin-bottom: 5px; }
+.ft-prog-track { height: 2px; background: rgba(255,255,255,0.08); border-radius: 2px; margin-bottom: 16px; }
+.ft-prog-fill { height: 100%; width: 71%; background: var(--gold); border-radius: 2px; }
+.ft-leader { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+.ft-visual { background: rgba(255,255,255,0.03); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 24px; border-left: 1px solid rgba(255,255,255,0.06); }
+.ft-piece { font-size: 64px; line-height: 1; opacity: 0.6; }
+.hrc-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; margin-bottom: 28px; }
+.hrc-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+.hrc-sub { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+.hrc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hrc-item { background: var(--cream); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
+.hrc-item-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+.hrc-item-date { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+.hrc-item-link { font-size: 11px; color: var(--gold); text-decoration: none; }
+.year-section { margin-bottom: 28px; }
+.year-label { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900; color: var(--dark); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+.year-line { flex: 1; height: 1px; background: var(--border); }
+.tourney-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.titem { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 11px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: box-shadow 0.15s; text-decoration: none; }
+.titem:hover { box-shadow: 0 2px 10px rgba(26,26,20,0.08); }
+.titem-month { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); width: 32px; flex-shrink: 0; }
+.titem-name { font-size: 13px; font-weight: 500; color: var(--text); flex: 1; }
+.titem-arrow { color: var(--muted); font-size: 12px; }
+
+/* ════════════════════════════════════
+   OVER DD
+════════════════════════════════════ */
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before { content: ''; position: absolute; left: 6px; top: 4px; bottom: 0; width: 1.5px; background: var(--border); }
+.tl-item { position: relative; margin-bottom: 28px; }
+.tl-item::before { content: ''; position: absolute; left: -21px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); border: 2px solid var(--cream); }
+.tl-year { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 3px; }
+.tl-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--dark); margin-bottom: 5px; line-height: 1.3; }
+.tl-text { font-size: 13px; color: var(--muted); line-height: 1.65; }
+.bestuur-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bestuur-card { background: var(--white); border: 1px solid var(--border); border-radius: 7px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+.bestuur-av { width: 36px; height: 36px; border-radius: 50%; background: rgba(200,168,75,0.15); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: #907020; flex-shrink: 0; }
+.bestuur-name { font-size: 13px; font-weight: 500; color: var(--text); }
+.bestuur-role { font-size: 11px; color: var(--muted); }
+.gebouw-card { background: var(--dark); border-radius: 8px; padding: 20px 22px; margin-bottom: 16px; }
+.gebouw-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.gebouw-addr { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 12px; line-height: 1.5; }
+.gebouw-fact { display: flex; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.4); padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.gebouw-fact:last-child { border-bottom: none; }
+.gebouw-dot { color: var(--gold); flex-shrink: 0; }
+.champ-item { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.champ-item:last-child { border-bottom: none; }
+.champ-year { color: var(--muted); width: 60px; font-size: 11px; flex-shrink: 0; }
+.champ-name { font-weight: 500; color: var(--text); }
+.champ-trophy { color: var(--gold); }
+
+/* ════════════════════════════════════
+   JEUGD
+════════════════════════════════════ */
+.jeugd-hero-grid { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: center; }
+.waitlist-alert { background: rgba(200,168,75,0.12); border: 1px solid rgba(200,168,75,0.35); border-radius: 8px; padding: 18px 20px; }
+.wa-title { font-size: 13px; font-weight: 500; color: var(--gold-light); margin-bottom: 6px; }
+.wa-text { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 10px; }
+.wa-contact { font-size: 11px; color: rgba(255,255,255,0.4); }
+.wa-contact strong { color: var(--gold); }
+.schedule-day { margin-bottom: 20px; }
+.day-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+.day-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.group-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; align-items: center; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 7px; }
+.gr-time { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--dark); }
+.gr-name { font-size: 13px; font-weight: 500; }
+.gr-sub { font-size: 11px; color: var(--muted); }
+.gr-badge { font-size: 10px; padding: 3px 9px; border-radius: 3px; font-weight: 500; white-space: nowrap; }
+.gb-begin{background:rgba(42,130,74,0.1);color:#1a6030}
+.gb-mid{background:rgba(200,168,75,0.12);color:#907020}
+.gb-adv{background:rgba(180,50,30,0.1);color:#8a2010}
+.gb-top{background:rgba(26,26,150,0.08);color:#1a1a80}
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+.step-card { background: var(--white); border: 1px solid var(--border); border-radius: 7px; padding: 14px 16px; }
+.step-num { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 900; color: var(--gold); line-height: 1; margin-bottom: 4px; }
+.step-name { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+.step-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+.info-block { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 16px; }
+.ib-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 10px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+.ib-row { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+.ib-row:last-child { border-bottom: none; }
+.ib-dot { color: var(--gold); flex-shrink: 0; }
+.ib-text { color: var(--muted); line-height: 1.5; }
+.ib-text strong { color: var(--text); }
+.lang-badge { font-size: 11px; padding: 3px 10px; border-radius: 3px; font-weight: 500; }
+.lb-nl{background:rgba(26,119,200,0.1);color:#1a4080}
+.lb-en{background:rgba(180,40,40,0.08);color:#802020}
+.tourney-links { display: flex; flex-direction: column; gap: 6px; }
+.tl-item-link { display: flex; align-items: center; justify-content: space-between; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; text-decoration: none; transition: box-shadow 0.15s; }
+.tl-item-link:hover { box-shadow: 0 2px 10px rgba(26,26,20,0.08); }
+.tl-name { font-size: 13px; font-weight: 500; color: var(--text); }
+.tl-arrow { color: var(--gold); }
+
+/* ════════════════════════════════════
+   CONTACT & LID WORDEN
+════════════════════════════════════ */
+.hours-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+.hour-card { background: var(--white); border: 1px solid var(--border); border-radius: 7px; padding: 14px 16px; text-align: center; }
+.hc-day { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 6px; }
+.hc-time { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--dark); line-height: 1.2; }
+.hc-note { font-size: 10px; color: var(--muted); margin-top: 4px; }
+.dir-block { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 20px; }
+.dir-item { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; gap: 14px; }
+.dir-item:last-child { border-bottom: none; }
+.dir-icon { font-size: 18px; flex-shrink: 0; width: 28px; text-align: center; }
+.dir-title { font-size: 13px; font-weight: 500; color: var(--dark); margin-bottom: 3px; }
+.dir-text { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.map-block { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 20px; }
+.map-visual { height: 200px; background: #e8e2d4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; position: relative; overflow: hidden; }
+.map-pin { font-size: 32px; position: relative; z-index: 1; }
+.map-label { font-size: 12px; color: var(--muted); position: relative; z-index: 1; }
+.map-addr { padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); }
+.map-addr-text strong { display: block; font-weight: 500; font-size: 13px; }
+.map-addr-text span { color: var(--muted); font-size: 12px; }
+.price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.price-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.price-card.featured { border-color: var(--gold); border-width: 2px; }
+.pc-head { padding: 14px 18px 12px; border-bottom: 1px solid var(--border); }
+.pc-head.feat { background: var(--dark); border-bottom-color: rgba(255,255,255,0.08); }
+.pc-cat { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 4px; }
+.pc-cat.feat { color: var(--gold); }
+.pc-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--dark); }
+.pc-name.feat { color: #fff; }
+.pc-body { padding: 14px 18px; }
+.pc-price { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 900; color: var(--dark); line-height: 1; margin-bottom: 2px; }
+.pc-period { font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+.pc-feat { font-size: 11px; color: var(--muted); padding: 4px 0; border-bottom: 1px solid var(--border); display: flex; gap: 6px; }
+.pc-feat:last-child { border-bottom: none; }
+.pc-feat::before { content: '·'; color: var(--gold); flex-shrink: 0; }
+.voordelen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+.vd { background: var(--white); border: 1px solid var(--border); border-radius: 7px; padding: 14px 16px; display: flex; gap: 12px; }
+.vd-icon { font-size: 20px; flex-shrink: 0; }
+.vd-title { font-size: 13px; font-weight: 500; color: var(--dark); margin-bottom: 2px; }
+.vd-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+/* VRIJWILLIGERS */
+.ledendienst-banner { background: var(--dark); border-radius: 9px; padding: 24px 28px; margin-bottom: 24px; border-left: 4px solid var(--gold); }
+.lb-eye { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; font-weight: 500; }
+.lb-title { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 10px; line-height: 1.2; }
+.lb-text { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 14px; }
+.lb-highlight { display: flex; align-items: center; gap: 16px; background: rgba(255,255,255,0.05); border-radius: 6px; padding: 12px 16px; }
+.lb-num { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; color: var(--gold); line-height: 1; flex-shrink: 0; }
+.lb-num-label { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+.lb-num-label strong { color: rgba(255,255,255,0.8); display: block; }
+.vac-category { margin-bottom: 24px; }
+.cat-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+.cat-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.vac-row { background: var(--white); border: 1px solid var(--border); border-radius: 7px; padding: 14px 18px; margin-bottom: 8px; display: flex; gap: 14px; }
+.vac-row-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.vac-row-main { flex: 1; }
+.vac-title { font-size: 14px; font-weight: 500; color: var(--dark); margin-bottom: 3px; }
+.vac-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.vac-row-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.vac-hours { font-size: 11px; color: var(--muted); text-align: right; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════ NAV ══════════════════════ -->
+<nav>
+  <div class="nav-logo" onclick="goPage('home')">
+    <div class="logo-mark"><div class="logo-sq l"></div><div class="logo-sq"></div><div class="logo-sq"></div><div class="logo-sq l"></div></div>
+    <div><span class="logo-text">DD1852</span><span class="logo-sub">Discendo Discimus</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a id="nav-home"        onclick="goPage('home')"        class="active">Home</a></li>
+    <li><a id="nav-over"        onclick="goPage('over')"                      >Over DD</a></li>
+    <li><a id="nav-competitie"  onclick="goPage('competitie')"               >Competitie</a></li>
+    <li><a id="nav-toernooien"  onclick="goPage('toernooien')"               >Toernooien</a></li>
+    <li><a id="nav-jeugd"       onclick="goPage('jeugd')"                    >Jeugd</a></li>
+    <li><a id="nav-leer"        onclick="goPage('leer')"                     >Leer schaken</a></li>
+    <li><a id="nav-rating"      onclick="goPage('rating')"                   >Rating</a></li>
+    <li><a id="nav-contact"     onclick="goPage('contact')"    class="nav-cta">Lid worden</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════════════════
+     HOME
+══════════════════════════════════════════════════ -->
+<div class="page on" id="page-home">
+  <div class="hero">
+    <div class="hero-year-bg">1852</div>
+    <div class="hero-grid">
+      <div>
+        <p class="htag">Opgericht 1852 · Den Haag</p>
+        <h1 class="htitle">Schaken<br>op <em>hoog</em><br>niveau</h1>
+        <p class="hdesc">Discendo Discimus is een van de oudste en sterkste schaakverenigingen van Den Haag. Van beginner tot ervaren speler — iedereen is welkom.</p>
+        <div class="hbtns">
+          <button class="btn-g" onclick="goPage('leer')">Leer schaken</button>
+          <button class="btn-o" onclick="goPage('toernooien')">DD Open 2026 →</button>
+        </div>
+      </div>
+      <div>
+        <div class="t-card">
+          <div class="t-eye">Lopend toernooi</div>
+          <div class="t-name">DD Den Haag Open 2026</div>
+          <div class="t-dates">12 februari – 26 maart 2026</div>
+          <div class="prog-row"><span>Ronde 5 van 7</span><span>71%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:71%"></div></div>
+          <div class="t-leader"><span class="t-crown">♛</span><span class="t-lname">Pim Eerens</span><span class="t-score">5 / 5</span></div>
+        </div>
+        <div class="mini-item"><div class="mini-dot"></div><div><div class="mini-d">13 mrt</div><div class="mini-t">First Tuesday Rapid: Andrey Birg wint</div></div></div>
+        <div class="mini-item"><div class="mini-dot"></div><div><div class="mini-d">10 mrt</div><div class="mini-t">DD 1 wint klinkend met 8–2 van Voorschoten</div></div></div>
+        <div class="mini-item"><div class="mini-dot"></div><div><div class="mini-d">7 mrt</div><div class="mini-t">HSB: Westland 1 – DD 2: 5½–2½</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-num">172+</span><span class="stat-lbl">Leden</span></div>
+    <div class="stat"><span class="stat-num">1852</span><span class="stat-lbl">Opgericht</span></div>
+    <div class="stat"><span class="stat-num">10</span><span class="stat-lbl">Competitieteams</span></div>
+    <div class="stat"><span class="stat-num">DD Open</span><span class="stat-lbl">Toernooi 2026</span></div>
+  </div>
+
+  <div class="home-main">
+    <div>
+      <div class="sh">Nieuws <a onclick="void(0)">Archief →</a></div>
+      <div class="news-row"><div><span class="nday">13</span><span class="nmon">Mrt</span></div><div><div class="ntitle">First Tuesday Rapid: Andrey Birg wint</div><div class="nexc">Birg pakte de eerste prijs bij het maandelijkse snelschaaktoernooi op dinsdag.</div></div></div>
+      <div class="news-row"><div><span class="nday">13</span><span class="nmon">Mrt</span></div><div><div class="ntitle">DD Open: Pim Eerens op 5 uit 5</div><div class="nexc">Eerens won op het topbord met een krachtige aanval bij tegenovergestelde rokades.</div></div></div>
+      <div class="news-row"><div><span class="nday">10</span><span class="nmon">Mrt</span></div><div><div class="ntitle">DD 1 wint klinkend met 8–2 van Voorschoten</div><div class="nexc">Na een moeizame seizoensstart de derde overwinning op rij.</div></div></div>
+      <div class="news-row"><div><span class="nday">7</span><span class="nmon">Mrt</span></div><div><div class="ntitle">HSB: Westland 1 – DD 2: 5½–2½</div><div class="nexc">Ratingverschil van meer dan 150 punten bleek te veel voor DD 2.</div></div></div>
+      <div class="news-row"><div><span class="nday">6</span><span class="nmon">Mrt</span></div><div><div class="ntitle">DD Open 4e ronde: Eerens en Molenaar aan kop</div><div class="nexc">Molenaar verraste door ratingfavoriet Lopez met zwart te verslaan.</div></div></div>
+    </div>
+    <div>
+      <div class="scard">
+        <div class="scard-title">Top rating <a onclick="goPage('rating')">Volledig →</a></div>
+        <div class="r-row"><div class="r-pos p1">1</div><div class="r-name">R. van Kampen</div><div class="r-badge">IM</div><div class="r-elo">2513</div></div>
+        <div class="r-row"><div class="r-pos p2">2</div><div class="r-name">B. Burg</div><div class="r-badge">FM</div><div class="r-elo">2421</div></div>
+        <div class="r-row"><div class="r-pos p3">3</div><div class="r-name">J. Lopez Garcia</div><div class="r-elo">2318</div></div>
+        <div class="r-row"><div class="r-pos px">4</div><div class="r-name">P. Eerens</div><div class="r-elo">2264</div></div>
+        <div class="r-row"><div class="r-pos px">5</div><div class="r-name">C. Molenaar</div><div class="r-elo">2198</div></div>
+        <div class="r-row"><div class="r-pos px">6</div><div class="r-name">A. Birg</div><div class="r-elo">2151</div></div>
+      </div>
+      <div class="scard">
+        <div class="scard-title">Agenda</div>
+        <div class="ag-row"><div class="ag-dot"></div><div><div class="ag-d">Ma 16 Mrt</div><div class="ag-n">Westland 3 – DD 4</div></div></div>
+        <div class="ag-row"><div class="ag-dot"></div><div><div class="ag-d">Di 17 Mrt</div><div class="ag-n">Tuesday Blitz</div></div></div>
+        <div class="ag-row"><div class="ag-dot"></div><div><div class="ag-d">Do 19 Mrt</div><div class="ag-n">DD Open – 6e ronde</div></div></div>
+        <div class="ag-row"><div class="ag-dot"></div><div><div class="ag-d">Za 21 Mrt</div><div class="ag-n">Snelschaken</div></div></div>
+      </div>
+      <div class="scard" style="background:var(--dark);border-color:var(--dark)">
+        <p style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.3">Speel je ook mee?</p>
+        <p style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:14px;line-height:1.6">Van beginner tot gevorderde — iedereen welkom bij DD1852.</p>
+        <button class="btn-g" style="font-size:12px;padding:8px 16px" onclick="goPage('contact')">Lid worden →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div><strong>Discendo Discimus · Den Haag</strong> · Opgericht 1852</div>
+    <div class="flinks"><a onclick="goPage('contact')">Contact</a><a href="#">Privacy</a><a href="https://facebook.com/groups/dd1852" target="_blank">Facebook</a><a href="https://youtube.com/user/DD1852" target="_blank">YouTube</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     OVER DD
+══════════════════════════════════════════════════ -->
+<div class="page" id="page-over">
+  <div class="page-hero">
+    <div class="yr-bg">1852</div>
+    <p class="ptag">Opgericht 1852 · Den Haag</p>
+    <h1 class="ptitle">Over DD</h1>
+    <p class="pdesc">Het Koninklijk 's-Gravenhaags Schaakgenootschap Discendo Discimus — één van de oudste schaakverenigingen van Nederland, met meer dan 170 jaar geschiedenis.</p>
+  </div>
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <div class="sh">Geschiedenis <small>Meer dan 170 jaar schaak in Den Haag</small></div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-year">1852</div><div class="tl-title">Oprichting van DD</div><div class="tl-text">Het 's-Gravenhaags Schaakgenootschap Discendo Discimus wordt opgericht in Den Haag — een van de oudste schaakverenigingen van Nederland. De naam betekent "al doende leert men".</div></div>
+          <div class="tl-item"><div class="tl-year">1924</div><div class="tl-title">FIDE op het Schaakgebouw</div><div class="tl-text">Vanaf de oprichting van de wereldschaakbond FIDE in 1924 tot 1944 is het kantoor van FIDE gevestigd in het Nationaal Schaakgebouw aan de Van Speijkstraat — de thuisbasis van DD.</div></div>
+          <div class="tl-item"><div class="tl-year">1927–1956</div><div class="tl-title">Zes maal clubkampioen van Nederland</div><div class="tl-text">DD wint zes keer de Nederlandse clubkampioenstitel. Het eerste kampioenschap valt in 1927/28, het laatste in 1955/56. Wereldkampioenen Lasker en Euwe spelen in het schaakgebouw.</div></div>
+          <div class="tl-item"><div class="tl-year">Heden</div><div class="tl-title">Meer dan 172 leden</div><div class="tl-text">DD telt ruim 172 leden en is nog altijd een van de grootste en sterkste clubs in de regio. Gespeeld wordt op dinsdag, donderdag en zaterdag in het legendarische schaakgebouw.</div></div>
+        </div>
+        <div class="sh" style="margin-top:32px">Bestuur <small>Seizoen 2025–2026 · door club in te vullen</small></div>
+        <div class="bestuur-grid">
+          <div class="bestuur-card"><div class="bestuur-av">VZ</div><div><div class="bestuur-name">Voorzitter</div><div class="bestuur-role">Wordt door club aangevuld</div></div></div>
+          <div class="bestuur-card"><div class="bestuur-av">SE</div><div><div class="bestuur-name">Secretaris</div><div class="bestuur-role">Wordt door club aangevuld</div></div></div>
+          <div class="bestuur-card"><div class="bestuur-av">PN</div><div><div class="bestuur-name">Penningmeester</div><div class="bestuur-role">Wordt door club aangevuld</div></div></div>
+          <div class="bestuur-card"><div class="bestuur-av">WM</div><div><div class="bestuur-name">Wedstrijdleider</div><div class="bestuur-role">Wordt door club aangevuld</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="scard">
+          <div class="scard-title">Verenigingsinfo</div>
+          <div class="irow"><div class="irow-lbl">Volledige naam</div><div class="irow-val">Kon. 's-Gravenhaags Schaakgen. Discendo Discimus</div></div>
+          <div class="irow"><div class="irow-lbl">Opgericht</div><div class="irow-val">1852</div></div>
+          <div class="irow"><div class="irow-lbl">Leden</div><div class="irow-val">~172</div></div>
+          <div class="irow"><div class="irow-lbl">Bond</div><div class="irow-val">KNSB & HSB</div></div>
+          <div class="irow"><div class="irow-lbl">Clubnummer</div><div class="irow-val">120007</div></div>
+          <div class="irow"><div class="irow-lbl">Speeldagen</div><div class="irow-val">Di · Do · Za</div></div>
+        </div>
+        <div class="gebouw-card">
+          <div class="gebouw-title">Nationaal Schaakgebouw</div>
+          <div class="gebouw-addr">Van Speijkstraat 1<br>2518 EM Den Haag</div>
+          <div class="gebouw-fact"><span class="gebouw-dot">·</span><span>Thuisbasis van DD voor meer dan 75 jaar</span></div>
+          <div class="gebouw-fact"><span class="gebouw-dot">·</span><span>FIDE-kantoor 1924–1944</span></div>
+          <div class="gebouw-fact"><span class="gebouw-dot">·</span><span>Lasker en Euwe speelden hier</span></div>
+          <div class="gebouw-fact"><span class="gebouw-dot">·</span><span>Sfeervolle speelzalen in een herenhuis</span></div>
+        </div>
+        <div class="scard">
+          <div class="scard-title">Nederlandse clubkampioenschappen</div>
+          <div class="champ-item"><span class="champ-trophy">♔</span><span class="champ-year">1927/28</span><span class="champ-name">1e titel</span></div>
+          <div class="champ-item"><span class="champ-trophy">♔</span><span class="champ-year">1930/31</span><span class="champ-name">2e titel</span></div>
+          <div class="champ-item"><span class="champ-trophy">♔</span><span class="champ-year">1934/35</span><span class="champ-name">3e titel</span></div>
+          <div class="champ-item"><span class="champ-trophy">♔</span><span class="champ-year">1938/39</span><span class="champ-name">4e titel</span></div>
+          <div class="champ-item"><span class="champ-trophy">♔</span><span class="champ-year">1946/47</span><span class="champ-name">5e titel</span></div>
+          <div class="champ-item"><span class="champ-trophy">♔</span><span class="champ-year">1955/56</span><span class="champ-name">6e titel</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div><strong>Discendo Discimus · Den Haag</strong> · Opgericht 1852</div>
+    <div class="flinks"><a onclick="goPage('contact')">Contact</a><a href="#">Privacy</a><a href="https://schaakbond.nl" target="_blank">KNSB</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     COMPETITIE
+══════════════════════════════════════════════════ -->
+<div class="page" id="page-competitie">
+  <div class="page-hero">
+    <div class="yr-bg">2026</div>
+    <p class="ptag">Seizoen 2025–2026</p>
+    <h1 class="ptitle">Competitie</h1>
+    <p class="pdesc">DD1852 speelt met teams in de KNSB- en HSB-competitie, en organiseert een actieve interne competitie voor leden van alle niveaus.</p>
+  </div>
+  <div class="tab-bar">
+    <button class="ctab on" id="ctab-knsb"   onclick="cTab('knsb')">KNSB competitie</button>
+    <button class="ctab"    id="ctab-hsb"    onclick="cTab('hsb')">HSB competitie</button>
+    <button class="ctab"    id="ctab-intern" onclick="cTab('intern')">Interne competitie</button>
+  </div>
+  <div class="wrap">
+
+    <!-- KNSB -->
+    <div class="view on" id="cv-knsb">
+      <div class="sh">DD-teams KNSB <small>Zaterdagmiddagen · 5 teams</small></div>
+      <div class="team-grid-3">
+        <div class="team-card"><div class="tc-head"><div><div class="tc-name">DD 1</div><div class="tc-kl">1e klasse</div></div><div class="tc-dag"><span>Thuisdag</span><strong>Zaterdag</strong></div></div><div class="tc-body"><div class="tc-row"><span class="tc-l">Teamleider</span><span class="tc-v">E. Blokhuis</span></div></div><div class="tc-foot"><a class="btn-sm-g" href="https://knsb.netstand.nl/divisions/view/298" target="_blank">Stand ↗</a><a class="btn-sm-o" href="https://dd1852.nl/page.php?i=1415" target="_blank">DD-pagina</a></div></div>
+        <div class="team-card"><div class="tc-head"><div><div class="tc-name">DD 2</div><div class="tc-kl">3e klasse</div></div><div class="tc-dag"><span>Thuisdag</span><strong>Zaterdag</strong></div></div><div class="tc-body"><div class="tc-row"><span class="tc-l">Teamleider</span><span class="tc-v">R. Timmermans</span></div></div><div class="tc-foot"><a class="btn-sm-g" href="https://knsb.netstand.nl/divisions/view/304" target="_blank">Stand ↗</a><a class="btn-sm-o" href="https://dd1852.nl/page.php?i=1416" target="_blank">DD-pagina</a></div></div>
+        <div class="team-card"><div class="tc-head"><div><div class="tc-name">DD 3</div><div class="tc-kl">4e klasse</div></div><div class="tc-dag"><span>Thuisdag</span><strong>Zaterdag</strong></div></div><div class="tc-body"><div class="tc-row"><span class="tc-l">Teamleider</span><span class="tc-v">B.J. te Paske</span></div></div><div class="tc-foot"><a class="btn-sm-g" href="https://knsb.netstand.nl/divisions/view/313" target="_blank">Stand ↗</a><a class="btn-sm-o" href="https://dd1852.nl/page.php?i=1417" target="_blank">DD-pagina</a></div></div>
+        <div class="team-card"><div class="tc-head"><div><div class="tc-name">DD 4</div><div class="tc-kl">6e klasse</div></div><div class="tc-dag"><span>Thuisdag</span><strong>Zaterdag</strong></div></div><div class="tc-body"><div class="tc-row"><span class="tc-l">Teamleider</span><span class="tc-v">D. Diaz</span></div></div><div class="tc-foot"><a class="btn-sm-g" href="https://knsb.netstand.nl/divisions/view/329" target="_blank">Stand ↗</a><a class="btn-sm-o" href="https://dd1852.nl/page.php?i=1418" target="_blank">DD-pagina</a></div></div>
+        <div class="team-card"><div class="tc-head"><div><div class="tc-name">DD 5</div><div class="tc-kl">6e klasse</div></div><div class="tc-dag"><span>Thuisdag</span><strong>Zaterdag</strong></div></div><div class="tc-body"><div class="tc-row"><span class="tc-l">Teamleider</span><span class="tc-v">R. Dewes</span></div></div><div class="tc-foot"><a class="btn-sm-g" href="https://knsb.netstand.nl" target="_blank">Stand ↗</a><a class="btn-sm-o" href="https://dd1852.nl/page.php?i=1419" target="_blank">DD-pagina</a></div></div>
+      </div>
+      <div class="sh">Volledige KNSB-stand <small>Via knsb.netstand.nl</small></div>
+      <div class="iframe-top"><span><strong>knsb.netstand.nl</strong></span><a class="ext-link" href="https://knsb.netstand.nl" target="_blank">Openen ↗</a></div>
+      <div class="iframe-box"><iframe src="https://knsb.netstand.nl" title="KNSB netstand"></iframe></div>
+      <div class="note">Klik op <strong>Stand ↗</strong> bij een team om direct naar de stand van dat DD-team te gaan.</div>
+    </div>
+
+    <!-- HSB -->
+    <div class="view" id="cv-hsb">
+      <div class="sh">DD-teams HSB <small>Dinsdag- & donderdagavonden 19:45 · 5 teams</small></div>
+      <div class="team-grid-3">
+        <div class="team-card"><div class="tc-head"><div><div class="tc-name">DD 1</div><div class="tc-kl">Hoofdklasse</div></div><div class="tc-dag"><span>Thuisdag</span><strong>Dinsdag</strong></div></div><div class="tc-body"><div class="tc-row"><span class="tc-l">Teamleider</span><span class="tc-v">B. van Doren</span></div></div><div class="tc-foot"><a class="btn-sm-g" href="https://hsb.netstand.nl/divisions/view/1" target="_blank">Stand ↗</a><a class="btn-sm-o" href="https://dd1852.nl/page.php?i=1420" target="_blank">DD-pagina</a></div></div>
+        <div class="team-card"><div class="tc-head"><div><div class="tc-name">DD 2</div><div class="tc-kl">Hoofdklasse</div></div><div class="tc-dag"><span>Thuisdag</span><strong>Donderdag</strong></div></div><div class="tc-body"><div class="tc-row"><span class="tc-l">Teamleider</span><span class="tc-v">A. Henke</span></div></div><div class="tc-foot"><a class="btn-sm-g" href="https://hsb.netstand.nl/divisions/view/2" target="_blank">Stand ↗</a><a class="btn-sm-o" href="https://dd1852.nl/page.php?i=1421" target="_blank">DD-pagina</a></div></div>
+        <div class="team-card"><div class="tc-head"><div><div class="tc-name">DD 3</div><div class="tc-kl">1e klasse</div></div><div class="tc-dag"><span>Thuisdag</span><strong>Dinsdag</strong></div></div><div class="tc-body"><div class="tc-row"><span class="tc-l">Teamleider</span><span class="tc-v">E. v/d Graaf</span></div></div><div class="tc-foot"><a class="btn-sm-g" href="https://hsb.netstand.nl/divisions/view/7" target="_blank">Stand ↗</a><a class="btn-sm-o" href="https://dd1852.nl/page.php?i=1422" target="_blank">DD-pagina</a></div></div>
+        <div class="team-card"><div class="tc-head"><div><div class="tc-name">DD 4</div><div class="tc-kl">3e klasse</div></div><div class="tc-dag"><span>Thuisdag</span><strong>Donderdag</strong></div></div><div class="tc-body"><div class="tc-row"><span class="tc-l">Teamleider</span><span class="tc-v">J. Arkesteijn</span></div></div><div class="tc-foot"><a class="btn-sm-g" href="https://hsb.netstand.nl/divisions/view/9" target="_blank">Stand ↗</a><a class="btn-sm-o" href="https://dd1852.nl/page.php?i=1423" target="_blank">DD-pagina</a></div></div>
+        <div class="team-card"><div class="tc-head"><div><div class="tc-name">DD 5</div><div class="tc-kl">3e klasse</div></div><div class="tc-dag"><span>Thuisdag</span><strong>Dinsdag</strong></div></div><div class="tc-body"><div class="tc-row"><span class="tc-l">Teamleider</span><span class="tc-v">P. Joosten</span></div></div><div class="tc-foot"><a class="btn-sm-g" href="https://hsb.netstand.nl/divisions/view/47" target="_blank">Stand ↗</a><a class="btn-sm-o" href="https://dd1852.nl/page.php?i=1424" target="_blank">DD-pagina</a></div></div>
+      </div>
+      <div class="sh">Volledige HSB-stand <small>Via hsb.netstand.nl</small></div>
+      <div class="iframe-top"><span><strong>hsb.netstand.nl</strong></span><a class="ext-link" href="https://hsb.netstand.nl" target="_blank">Openen ↗</a></div>
+      <div class="iframe-box"><iframe src="https://hsb.netstand.nl" title="HSB netstand"></iframe></div>
+      <div class="note">Klik op <strong>Stand ↗</strong> bij een team om direct naar de stand van dat DD-team te gaan.</div>
+    </div>
+
+    <!-- INTERN -->
+    <div class="view" id="cv-intern">
+      <div class="sh">Interne competitie <small>Voor alle leden</small></div>
+      <div class="intern-grid">
+        <div class="ic"><div class="ic-top"><div><div class="ic-title">Clubkampioenschap</div><div class="ic-sub">Het officiële kampioenschap — twee helften</div></div><div class="ic-tag">Heel seizoen</div></div><div class="ic-body"><div class="ic-desc">De sterkste spelers strijden om de titel van clubkampioen, gespeeld in twee helften.</div><a class="ic-link" href="https://dd1852.nl/page.php?i=1389" target="_blank">Stand & schema ↗</a></div></div>
+        <div class="ic"><div class="ic-top"><div><div class="ic-title">Van-Eekelen-beker</div><div class="ic-sub">Knock-out toernooi voor alle leden</div></div><div class="ic-tag">Heel seizoen</div></div><div class="ic-body"><div class="ic-desc">Knock-out competitie voor alle niveaus. Winst op een hogere speler wordt extra beloond.</div><a class="ic-link" href="https://dd1852.nl/page.php?i=1435" target="_blank">Bekijk schema ↗</a></div></div>
+        <div class="ic"><div class="ic-top"><div><div class="ic-title">First Tuesday Rapid</div><div class="ic-sub">Elke eerste dinsdag van de maand</div></div><div class="ic-tag">Maandelijks</div></div><div class="ic-body"><div class="ic-desc">Maandelijks rapid-toernooi voor alle leden. Meest recente winnaar: Andrey Birg (mrt 2026).</div><a class="ic-link" href="https://dd1852.nl/page.php?i=774" target="_blank">Uitslagen ↗</a></div></div>
+        <div class="ic"><div class="ic-top"><div><div class="ic-title">Snelschaken</div><div class="ic-sub">Wekelijks blitz-toernooi op zaterdag</div></div><div class="ic-tag">Wekelijks · za</div></div><div class="ic-body"><div class="ic-desc">Elke zaterdagmiddag snelschaken voor elk niveau — laagdrempelig en gezellig.</div><a class="ic-link" href="https://dd1852.nl/page.php?i=10" target="_blank">Uitslagen ↗</a></div></div>
+        <div class="ic"><div class="ic-top"><div><div class="ic-title">Vierkampen</div><div class="ic-sub">Rondetoernooi in groepjes van vier</div></div><div class="ic-tag">Heel seizoen</div></div><div class="ic-body"><div class="ic-desc">Leden spelen een volledig rondetoernooi in groepjes van vier op eigen niveau.</div><a class="ic-link" href="https://dd1852.nl/page.php?i=1216" target="_blank">Indeling ↗</a></div></div>
+        <div class="ic"><div class="ic-top"><div><div class="ic-title">Erelijst kampioenen</div><div class="ic-sub">Alle clubkampioenen sinds 1852</div></div><div class="ic-tag">Archief</div></div><div class="ic-body"><div class="ic-desc">Overzicht van alle clubkampioenen van DD1852 door de jaren heen.</div><a class="ic-link" href="https://dd1852.nl/page.php?i=383" target="_blank">Erelijst ↗</a></div></div>
+      </div>
+      <div class="sh">Weekprogramma</div>
+      <table class="week-table">
+        <thead><tr><th>Dag</th><th>Activiteit</th><th>Aanvang</th></tr></thead>
+        <tbody>
+          <tr><td>Dinsdag</td><td>HSB thuiswedstrijden / clubavond / vierkampen</td><td>19:45</td></tr>
+          <tr><td>Donderdag</td><td>HSB thuiswedstrijden / clubavond</td><td>19:45</td></tr>
+          <tr><td>Zaterdag</td><td>KNSB-competitie / snelschaken / clubkampioenschap</td><td>13:00</td></tr>
+          <tr><td>1e dinsdag</td><td>First Tuesday Rapid</td><td>19:45</td></tr>
+        </tbody>
+      </table>
+      <div class="note">Tuesday Blitz: tijdstip nader te bevestigen door de club.</div>
+    </div>
+  </div>
+  <footer>
+    <div><strong>Discendo Discimus · Den Haag</strong> · Opgericht 1852</div>
+    <div class="flinks"><a href="https://knsb.netstand.nl" target="_blank">KNSB netstand</a><a href="https://hsb.netstand.nl" target="_blank">HSB netstand</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     TOERNOOIEN
+══════════════════════════════════════════════════ -->
+<div class="page" id="page-toernooien">
+  <div class="page-hero">
+    <div class="yr-bg">2026</div>
+    <p class="ptag">Externe toernooien · DD-leden</p>
+    <h1 class="ptitle">Toernooien</h1>
+    <p class="pdesc">Van het eigen DD Den Haag Open tot de Haagse Rapid Cyclus en nationale evenementen — een overzicht van toernooien waaraan DD-leden deelnemen.</p>
+  </div>
+  <div class="wrap">
+    <div class="sh">Huidig toernooi</div>
+    <div class="feat-tournament">
+      <div class="ft-info">
+        <div class="ft-eye">DD eigen toernooi</div>
+        <div class="ft-name">DD Den Haag Open 2026</div>
+        <div class="ft-dates">12 februari – 26 maart 2026 · Nationaal Schaakgebouw</div>
+        <div class="ft-prog-label"><span>Ronde 5 van 7</span><span>71%</span></div>
+        <div class="ft-prog-track"><div class="ft-prog-fill"></div></div>
+        <div class="ft-leader" style="margin-bottom:18px"><span style="color:var(--gold)">♛</span><span style="font-size:13px;color:#fff;font-weight:500;margin-left:8px">Pim Eerens</span><span style="color:var(--gold);font-size:12px;margin-left:auto">5 / 5</span></div>
+        <div style="display:flex;gap:8px">
+          <a class="btn-g" href="https://dd1852.nl/page.php?i=1448" target="_blank">Paringen & resultaten ↗</a>
+          <a style="border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.7);padding:10px 18px;border-radius:4px;font-size:13px;text-decoration:none" href="https://dd1852.nl/files/?id=94.pdf" target="_blank">Reglement</a>
+        </div>
+      </div>
+      <div class="ft-visual"><div class="ft-piece">♔</div><div style="font-size:10px;color:rgba(255,255,255,0.25);letter-spacing:1.5px;text-transform:uppercase">Den Haag Open</div></div>
+    </div>
+
+    <div class="sh">Haagse Rapid Cyclus <small>Jaarlijks terugkerend</small></div>
+    <div class="hrc-card">
+      <div class="hrc-title">Haagse Rapid Cyclus 2025–2026</div>
+      <div class="hrc-sub">Een reeks rapid-toernooien bij Haagse clubs — DD-leden doen traditioneel sterk mee</div>
+      <div class="hrc-grid">
+        <div class="hrc-item"><div class="hrc-item-name">HSV Rapid Open</div><div class="hrc-item-date">14 maart 2026</div><a class="hrc-item-link" href="https://dd1852.nl/news.php?i=4151" target="_blank">Info ↗</a></div>
+        <div class="hrc-item"><div class="hrc-item-name">DD Rapid Open</div><div class="hrc-item-date">Mei 2026</div><a class="hrc-item-link" href="https://dd1852.nl/page.php?i=1397" target="_blank">Vorige editie ↗</a></div>
+        <div class="hrc-item"><div class="hrc-item-name">Haeghe Ooievaar Rapid</div><div class="hrc-item-date">Mei 2026</div><a class="hrc-item-link" href="https://dd1852.nl/page.php?i=1401" target="_blank">Vorige editie ↗</a></div>
+        <div class="hrc-item"><div class="hrc-item-name">SHTV Rapid Open</div><div class="hrc-item-date">Juni 2026</div><a class="hrc-item-link" href="https://dd1852.nl/page.php?i=1403" target="_blank">Vorige editie ↗</a></div>
+        <div class="hrc-item"><div class="hrc-item-name">Pomar-toernooi</div><div class="hrc-item-date">Maart 2026</div><a class="hrc-item-link" href="https://dd1852.nl/page.php?i=1394" target="_blank">Vorige editie ↗</a></div>
+      </div>
+    </div>
+
+    <div class="year-section">
+      <div class="year-label">2025–2026 <div class="year-line"></div></div>
+      <div class="tourney-list">
+        <a class="titem" href="https://dd1852.nl/page.php?i=1448" target="_blank"><span class="titem-month">Mrt</span><span class="titem-name">DD Den Haag Open 2026</span><span class="titem-arrow">↗</span></a>
+        <a class="titem" href="https://dd1852.nl/page.php?i=1434" target="_blank"><span class="titem-month">Okt</span><span class="titem-name">Amsterdam Chess Open</span><span class="titem-arrow">↗</span></a>
+        <a class="titem" href="https://dd1852.nl/page.php?i=1425" target="_blank"><span class="titem-month">Sep</span><span class="titem-name">DD Seizoensopening</span><span class="titem-arrow">↗</span></a>
+        <a class="titem" href="https://dd1852.nl/page.php?i=1437" target="_blank"><span class="titem-month">Sep</span><span class="titem-name">Druivenschaaktoernooi</span><span class="titem-arrow">↗</span></a>
+        <a class="titem" href="https://dd1852.nl/page.php?i=1411" target="_blank"><span class="titem-month">Jul</span><span class="titem-name">Open NK Dieren</span><span class="titem-arrow">↗</span></a>
+        <a class="titem" href="https://dd1852.nl/page.php?i=1378" target="_blank"><span class="titem-month">Jan</span><span class="titem-name">Tata Steel Chess amateurtoernooien</span><span class="titem-arrow">↗</span></a>
+      </div>
+    </div>
+
+    <div class="year-section">
+      <div class="year-label">2024 <div class="year-line"></div></div>
+      <div class="tourney-list">
+        <a class="titem" href="https://dd1852.nl/page.php?i=1316" target="_blank"><span class="titem-month">Feb</span><span class="titem-name">DD Den Haag Open 2024</span><span class="titem-arrow">↗</span></a>
+        <a class="titem" href="https://dd1852.nl/page.php?i=1374" target="_blank"><span class="titem-month">Okt</span><span class="titem-name">HSB Persoonlijk Kampioenschap</span><span class="titem-arrow">↗</span></a>
+        <a class="titem" href="https://dd1852.nl/page.php?i=1358" target="_blank"><span class="titem-month">Sep</span><span class="titem-name">DD Seizoensopening</span><span class="titem-arrow">↗</span></a>
+        <a class="titem" href="https://dd1852.nl/page.php?i=1312" target="_blank"><span class="titem-month">Jan</span><span class="titem-name">Tata Steel Chess amateurtoernooien</span><span class="titem-arrow">↗</span></a>
+      </div>
+    </div>
+    <div style="text-align:center;padding:12px 0 8px"><a href="https://dd1852.nl/page.php?i=39" target="_blank" style="font-size:13px;color:var(--gold);text-decoration:none;border:1px solid rgba(200,168,75,0.3);padding:8px 20px;border-radius:4px">Volledig archief vanaf 2011 →</a></div>
+  </div>
+  <footer>
+    <div><strong>Discendo Discimus · Den Haag</strong> · Opgericht 1852</div>
+    <div class="flinks"><a onclick="goPage('contact')">Contact</a><a href="#">Privacy</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     JEUGD
+══════════════════════════════════════════════════ -->
+<div class="page" id="page-jeugd">
+  <div class="page-hero">
+    <div class="yr-bg">Jeugd</div>
+    <div class="jeugd-hero-grid">
+      <div>
+        <p class="ptag">Jeugdschaak bij DD · 5 t/m 18 jaar</p>
+        <h1 class="ptitle">Jeugd</h1>
+        <p class="pdesc">DD heeft een actief jeugdprogramma voor kinderen van 5 tot 18 jaar — schaaklessen, begeleiding en toernooimogelijkheden. Lessen in Nederlands én Engels.</p>
+        <div style="display:flex;gap:10px;margin-top:20px">
+          <button class="btn-g" onclick="goPage('contact')">Aanmelden</button>
+          <a class="btn-o" href="https://www.stappenmethode.nl" target="_blank">Stappenmethode ↗</a>
+        </div>
+      </div>
+      <div>
+        <div class="waitlist-alert">
+          <div class="wa-title">⚠ Wachtlijst actief</div>
+          <div class="wa-text">Alle jeugdgroepen zijn momenteel vol. Aanmeldingen worden op een wachtlijst geplaatst. Bij een vrije plek volgt een uitnodiging voor twee proeflessen.</div>
+          <div class="wa-contact">Contact: <strong>Daniel Diaz Maguina</strong> · Jeugdleider</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <div class="sh">Trainingsschema <small>Seizoen 2025–2026</small></div>
+        <div style="background:rgba(200,168,75,0.07);border:1px solid rgba(200,168,75,0.2);border-radius:6px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:var(--muted)"><strong style="color:var(--text)">Taal:</strong> Lessen in Nederlands en Engels. Hogere groepen doorgaans in het Engels.</div>
+        <div class="schedule-day">
+          <div class="day-label">Dinsdag</div>
+          <div class="group-row"><div class="gr-time">16:00–16:45</div><div><div class="gr-name">Jongste kinderen</div><div class="gr-sub">Opstapjes niveau 1 & 2</div></div><div class="gr-badge gb-begin">Beginner</div></div>
+          <div class="group-row"><div class="gr-time">17:00–18:15</div><div><div class="gr-name">Stap 1 t/m 4</div><div class="gr-sub">Stap 4 eindigt 18:15</div></div><div class="gr-badge gb-mid">Gemiddeld</div></div>
+          <div class="group-row"><div class="gr-time">18:30–19:30</div><div><div class="gr-name">Stap 1 t/m 3</div><div class="gr-sub">Beginners & intermediair</div></div><div class="gr-badge gb-begin">Beginner</div></div>
+          <div class="group-row"><div class="gr-time">18:30–20:00</div><div><div class="gr-name">Stap 5</div><div class="gr-sub">Gevorderde groep</div></div><div class="gr-badge gb-adv">Gevorderd</div></div>
+          <div class="group-row"><div class="gr-time">18:00–20:00</div><div><div class="gr-name">Topgroep</div><div class="gr-sub">Stap 6+ / 2000+ niveau</div></div><div class="gr-badge gb-top">Topgroep</div></div>
+        </div>
+        <div class="schedule-day">
+          <div class="day-label">Woensdag <span style="font-size:10px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">&nbsp;· extra groepen</span></div>
+          <div class="group-row"><div class="gr-time">17:00–18:15</div><div><div class="gr-name">Extra Stap 1 & Stap 4</div><div class="gr-sub">Stap 4 eindigt 18:15</div></div><div class="gr-badge gb-mid">Extra groep</div></div>
+        </div>
+
+        <div class="sh" style="margin-top:8px">Stappenmethode</div>
+        <div class="steps-grid">
+          <div class="step-card"><div class="step-num">1–2</div><div class="step-name">Opstap & Stap 1</div><div class="step-desc">Eerste zetten, stukkenwaarde, eenvoudige matcombinaties</div></div>
+          <div class="step-card"><div class="step-num">3–4</div><div class="step-name">Intermediair</div><div class="step-desc">Tactische motieven, openingsbeginselen, pion­structuren</div></div>
+          <div class="step-card"><div class="step-num">5–6+</div><div class="step-name">Gevorderd & Top</div><div class="step-desc">Strategie, eindspelen, toernooivoorbereiding, 2000+</div></div>
+        </div>
+
+        <div class="info-block">
+          <div class="ib-title">Interne competitie & toernooien</div>
+          <div class="ib-row"><div class="ib-dot">·</div><div class="ib-text">Regelmatige partijen binnen eigen groep; <strong>bekers voor top drie</strong> aan einde seizoen</div></div>
+          <div class="ib-row"><div class="ib-dot">·</div><div class="ib-text"><strong>Grand Prix-toernooien</strong> in Den Haag — beginners én gevorderden</div></div>
+          <div class="ib-row"><div class="ib-dot">·</div><div class="ib-text">Trainers begeleiden bij <strong>PJK, JCK en NK</strong></div></div>
+          <div class="ib-row"><div class="ib-dot">·</div><div class="ib-text">Ouders welkom als <strong>tafelleider</strong> bij toernooien</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="scard" style="background:var(--dark);border-color:var(--dark)">
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:500">Jeugdleider</div>
+          <div style="font-size:15px;font-weight:500;color:#fff;margin-bottom:3px">Daniel Diaz Maguina</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:14px;line-height:1.6">Voor aanmeldingen, wachtlijst of vragen over het jeugdprogramma</div>
+          <button class="btn-g" style="font-size:11px;padding:7px 14px" onclick="goPage('contact')">Contact opnemen</button>
+        </div>
+        <div class="scard">
+          <div class="scard-title">Snel overzicht</div>
+          <div class="irow"><div class="irow-lbl">Leeftijd</div><div class="irow-val">5 t/m 18 jaar</div></div>
+          <div class="irow"><div class="irow-lbl">Trainers</div><div class="irow-val">Vaste commissie van 10</div></div>
+          <div class="irow"><div class="irow-lbl">Methode</div><div class="irow-val">Stappenmethode</div></div>
+          <div class="irow"><div class="irow-lbl">Status</div><div class="irow-val">Wachtlijst actief</div></div>
+          <div class="irow" style="flex-direction:column;gap:6px">
+            <div style="font-size:11px;color:var(--muted);font-weight:500">Talen</div>
+            <div style="display:flex;gap:6px"><span class="lang-badge lb-nl">Nederlands</span><span class="lang-badge lb-en">English</span></div>
+          </div>
+        </div>
+        <div class="scard">
+          <div class="scard-title">Jeugdlinks</div>
+          <div class="tourney-links">
+            <a class="tl-item-link" href="https://dd1852.nl/page.php?i=1336" target="_blank"><span class="tl-name">Jeugdtoernooien</span><span class="tl-arrow">↗</span></a>
+            <a class="tl-item-link" href="https://dd1852.nl/page.php?i=1337" target="_blank"><span class="tl-name">Huiswerk & competitie</span><span class="tl-arrow">↗</span></a>
+            <a class="tl-item-link" href="https://dd1852.nl/page.php?i=1338" target="_blank"><span class="tl-name">Jeugdverslagen</span><span class="tl-arrow">↗</span></a>
+          </div>
+        </div>
+        <div class="scard" style="background:rgba(42,130,74,0.05);border-color:rgba(42,130,74,0.18)">
+          <div class="scard-title" style="color:#1a5030">Wil je meehelpen?</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:12px">Ouders en oudere jeugdleden die willen bijdragen als trainer of tafelleider zijn van harte welkom.</div>
+          <button class="btn-g" style="font-size:11px;padding:7px 14px" onclick="goPage('contact')">Contact opnemen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div><strong>Discendo Discimus · Den Haag</strong> · Opgericht 1852</div>
+    <div class="flinks"><a onclick="goPage('contact')">Contact</a><a href="https://www.stappenmethode.nl" target="_blank">Stappenmethode</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     LEER SCHAKEN
+══════════════════════════════════════════════════ -->
+<div class="page" id="page-leer">
+  <div class="page-hero">
+    <div class="yr-bg">♟</div>
+    <div class="leer-hero-grid">
+      <div>
+        <p class="ptag">Door DD-leden, voor iedereen</p>
+        <h1 class="ptitle">Leer<br><em style="color:var(--gold);font-style:italic">schaken</em></h1>
+        <p class="pdesc">Videolessen door onze eigen leden — van beginner tot expertsniveau. Echte spelers, echte partijen, echte uitleg.</p>
+      </div>
+      <div>
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:22px 26px">
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:500">Kies je niveau</div>
+          <div class="level-pills">
+            <button class="lpill on" onclick="setLevel('all',this)">Alle niveaus</button>
+            <button class="lpill" onclick="setLevel('beginner',this)">♟ Beginner</button>
+            <button class="lpill" onclick="setLevel('gevorderd',this)">♞ Gevorderd</button>
+            <button class="lpill" onclick="setLevel('expert',this)">♛ Expert</button>
+          </div>
+          <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.06);font-size:12px;color:rgba(255,255,255,0.35);line-height:1.6">Wil je zelf een les opnemen?<br><a href="#" style="color:var(--gold);text-decoration:none" onclick="goPage('contact')">Meld je aan als docent →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="feat">
+      <div class="feat-info">
+        <div class="feat-eye">Uitgelichte les</div>
+        <div class="feat-title">De Ruy Lopez: opbouw en ideeën voor wit</div>
+        <div class="feat-desc">Een van de meest gespeelde openingen ter wereld, uitgelegd vanuit de praktijk. Waarom kiezen sterke spelers keer op keer voor 3.Lb5?</div>
+        <div class="feat-meta">
+          <div class="feat-av">RK</div>
+          <div class="feat-who"><strong>Robin van Kampen</strong> <span style="color:var(--gold);font-size:11px">IM</span><br><span style="font-size:12px;color:rgba(255,255,255,0.35)">Gevorderd · Opening</span></div>
+          <div style="margin-left:auto"><span class="feat-lv">28 min</span></div>
+        </div>
+      </div>
+      <div class="feat-thumb"><div class="feat-dur">Opening · Gevorderd</div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div class="feat-play"><div class="play-tri"></div></div></div></div>
+    </div>
+
+    <div class="filters" id="leer-filters">
+      <button class="fb on" onclick="filtLeer('all',this)">Alle lessen</button>
+      <button class="fb" onclick="filtLeer('opening',this)">Openingen</button>
+      <button class="fb" onclick="filtLeer('eindspel',this)">Eindspel</button>
+      <button class="fb" onclick="filtLeer('tactiek',this)">Tactiek</button>
+      <button class="fb" onclick="filtLeer('strategie',this)">Strategie</button>
+    </div>
+
+    <div class="vgrid" id="vgrid">
+      <div class="vc" data-lv="beginner" data-tp="tactiek"><div class="vthumb"><div class="vt-inner"><div class="vplay"><div class="vplay-tri"></div></div></div><div class="vtopic">Tactiek</div><div class="vdur">14 min</div></div><div class="vinfo"><div class="vlev lv-b">Beginner</div><div class="vtitle">Pennen en vorkken: basispatronen</div><div class="vinstr"><div class="iav">CM</div>Chris Molenaar</div></div></div>
+      <div class="vc" data-lv="beginner" data-tp="opening"><div class="vthumb"><div class="vt-inner"><div class="vplay"><div class="vplay-tri"></div></div></div><div class="vtopic">Opening</div><div class="vdur">19 min</div></div><div class="vinfo"><div class="vlev lv-b">Beginner</div><div class="vtitle">Je eerste opening: de Italiaanse partij</div><div class="vinstr"><div class="iav">PE</div>Pim Eerens</div></div></div>
+      <div class="vc" data-lv="gevorderd" data-tp="eindspel"><div class="vthumb"><div class="vt-inner"><div class="vplay"><div class="vplay-tri"></div></div></div><div class="vtopic">Eindspel</div><div class="vdur">22 min</div></div><div class="vinfo"><div class="vlev lv-g">Gevorderd</div><div class="vtitle">Toren + pion eindspelen: de Lucena-positie</div><div class="vinstr"><div class="iav">AB</div>Andrey Birg</div></div></div>
+      <div class="vc" data-lv="expert" data-tp="opening"><div class="vthumb"><div class="vt-inner"><div class="vplay"><div class="vplay-tri"></div></div></div><div class="vtopic">Opening</div><div class="vdur">31 min</div></div><div class="vinfo"><div class="vlev lv-e">Expert</div><div class="vtitle">De Siciliaanse Najdorf: zwart speelt voor winst</div><div class="vinstr"><div class="iav">BB</div>Bram Burg <span class="r-badge" style="margin-left:4px">FM</span></div></div></div>
+      <div class="vc" data-lv="beginner" data-tp="eindspel"><div class="vthumb"><div class="vt-inner"><div class="vplay"><div class="vplay-tri"></div></div></div><div class="vtopic">Eindspel</div><div class="vdur">11 min</div></div><div class="vinfo"><div class="vlev lv-b">Beginner</div><div class="vtitle">Koning en pion tegen koning: basisregels</div><div class="vinstr"><div class="iav">UI</div>Uzeyir Ismayilov</div></div></div>
+      <div class="vc" data-lv="gevorderd" data-tp="tactiek"><div class="vthumb"><div class="vt-inner"><div class="vplay"><div class="vplay-tri"></div></div></div><div class="vtopic">Tactiek</div><div class="vdur">17 min</div></div><div class="vinfo"><div class="vlev lv-g">Gevorderd</div><div class="vtitle">Offer op h7: wanneer werkt het echt?</div><div class="vinstr"><div class="iav">JL</div>Jasel Lopez</div></div></div>
+      <div class="vc" data-lv="gevorderd" data-tp="strategie"><div class="vthumb"><div class="vt-inner"><div class="vplay"><div class="vplay-tri"></div></div></div><div class="vtopic">Strategie</div><div class="vdur">25 min</div></div><div class="vinfo"><div class="vlev lv-g">Gevorderd</div><div class="vtitle">Slechte loper: hoe ruil je hem weg?</div><div class="vinstr"><div class="iav">PE</div>Pim Eerens</div></div></div>
+      <div class="vc" data-lv="expert" data-tp="strategie"><div class="vthumb"><div class="vt-inner"><div class="vplay"><div class="vplay-tri"></div></div></div><div class="vtopic">Strategie</div><div class="vdur">34 min</div></div><div class="vinfo"><div class="vlev lv-e">Expert</div><div class="vtitle">Profilactisch denken: Petrosian-stijl verdedigen</div><div class="vinstr"><div class="iav">RK</div>Robin van Kampen <span class="r-badge" style="margin-left:4px">IM</span></div></div></div>
+      <div class="vc" data-lv="beginner" data-tp="tactiek"><div class="vthumb"><div class="vt-inner"><div class="vplay"><div class="vplay-tri"></div></div></div><div class="vtopic">Tactiek</div><div class="vdur">9 min</div></div><div class="vinfo"><div class="vlev lv-b">Beginner</div><div class="vtitle">Mat in twee: hoe zie je het snel?</div><div class="vinstr"><div class="iav">CM</div>Chris Molenaar</div></div></div>
+    </div>
+  </div>
+  <footer>
+    <div><strong>Discendo Discimus · Den Haag</strong> · Opgericht 1852</div>
+    <div class="flinks"><a onclick="goPage('contact')">Contact</a><a href="#">Privacy</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     RATING
+══════════════════════════════════════════════════ -->
+<div class="page" id="page-rating">
+  <div class="page-hero">
+    <div class="yr-bg">ELO</div>
+    <div class="rating-hero-grid">
+      <div>
+        <p class="ptag">KNSB · DD1852 · Club 120007</p>
+        <h1 class="ptitle">Ratinglijst</h1>
+        <p class="pdesc">De actuele klassieke, rapid en blitz ratings van alle DD-leden via de KNSB RatingViewer. Automatisch bijgewerkt na elke ratingperiode.</p>
+      </div>
+      <div>
+        <div class="meta-pill"><div class="meta-pill-label">Bron</div><div class="meta-pill-val"><a href="https://ratingviewer.nl" target="_blank">RatingViewer ↗</a></div></div>
+        <div class="meta-pill"><div class="meta-pill-label">Club ID</div><div class="meta-pill-val">120007</div></div>
+        <div class="meta-pill"><div class="meta-pill-label">Bijgewerkt</div><div class="meta-pill-val">~5× per jaar</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-bar">
+    <button class="ctab on" id="rtab-klassiek" onclick="rTab('klassiek')">♔ Klassiek</button>
+    <button class="ctab"    id="rtab-rapid"    onclick="rTab('rapid')">♞ Rapid</button>
+    <button class="ctab"    id="rtab-blitz"    onclick="rTab('blitz')">⚡ Blitz</button>
+  </div>
+  <div class="wrap">
+    <div class="view on" id="rv-klassiek">
+      <div class="iframe-top"><span><strong>Klassieke ratinglijst DD</strong> · lijst 172 · alle leden</span><a class="ext-link" href="https://ratingviewer.nl/lists/172/clubs/120007" target="_blank">Openen in nieuw tabblad ↗</a></div>
+      <div class="iframe-box"><iframe src="https://ratingviewer.nl/lists/172/clubs/120007" title="DD1852 klassieke ratinglijst"></iframe></div>
+      <div class="note">RatingViewer vereist JavaScript. Werkt niet? Open de lijst via de knop hierboven.</div>
+    </div>
+    <div class="view" id="rv-rapid">
+      <div class="iframe-top"><span><strong>Rapid ratinglijst DD</strong> · alle leden</span><a class="ext-link" href="https://ratingviewer.nl/lists/latest-R/clubs/120007" target="_blank">Openen in nieuw tabblad ↗</a></div>
+      <div class="iframe-box"><iframe src="https://ratingviewer.nl/lists/latest-R/clubs/120007" title="DD1852 rapid ratinglijst"></iframe></div>
+      <div class="note">RatingViewer vereist JavaScript. Werkt niet? Open de lijst via de knop hierboven.</div>
+    </div>
+    <div class="view" id="rv-blitz">
+      <div class="iframe-top"><span><strong>Blitz ratinglijst DD</strong> · alle leden</span><a class="ext-link" href="https://ratingviewer.nl/lists/latest-B/clubs/120007" target="_blank">Openen in nieuw tabblad ↗</a></div>
+      <div class="iframe-box"><iframe src="https://ratingviewer.nl/lists/latest-B/clubs/120007" title="DD1852 blitz ratinglijst"></iframe></div>
+      <div class="note">RatingViewer vereist JavaScript. Werkt niet? Open de lijst via de knop hierboven.</div>
+    </div>
+  </div>
+  <footer>
+    <div><strong>Discendo Discimus · Den Haag</strong> · Opgericht 1852</div>
+    <div class="flinks"><a href="https://ratingviewer.nl" target="_blank">RatingViewer</a><a href="https://schaakbond.nl" target="_blank">KNSB</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     CONTACT & LID WORDEN
+══════════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="yr-bg">DD</div>
+    <p class="ptag">DD1852 · Den Haag</p>
+    <h1 class="ptitle">Contact & lid worden</h1>
+    <p class="pdesc">Neem contact op, meld je aan als lid, of draag bij als vrijwilliger. DD draait op de inzet van haar leden — iedereen is welkom.</p>
+  </div>
+  <div class="tab-bar">
+    <button class="ctab on" id="contab-contact" onclick="conTab('contact')">Contact & locatie</button>
+    <button class="ctab"    id="contab-lid"     onclick="conTab('lid')">Lid worden</button>
+    <button class="ctab"    id="contab-vrij"    onclick="conTab('vrij')">Vrijwilligerswerk & vacatures</button>
+  </div>
+  <div class="wrap">
+
+    <!-- CONTACT -->
+    <div class="view on" id="conv-contact">
+      <div class="two-col">
+        <div>
+          <div class="sh">Locatie</div>
+          <div class="map-block">
+            <div class="map-visual">
+              <svg style="position:absolute;inset:0;opacity:0.12" viewBox="0 0 400 200"><defs><pattern id="gr" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0L0 0 0 40" fill="none" stroke="#2a2a20" stroke-width="0.5"/></pattern></defs><rect width="400" height="200" fill="url(#gr)"/><line x1="0" y1="90" x2="400" y2="90" stroke="#2a2a20" stroke-width="3" opacity="0.3"/><line x1="190" y1="0" x2="190" y2="200" stroke="#2a2a20" stroke-width="2" opacity="0.2"/></svg>
+              <div class="map-pin">📍</div>
+              <div class="map-label">Van Speijkstraat 1, Den Haag</div>
+            </div>
+            <div class="map-addr">
+              <div class="map-addr-text"><strong>Nationaal Schaakgebouw</strong><span>Van Speijkstraat 1 · 2518 EV Den Haag · Zeeheldenkwartier</span></div>
+              <a class="ext-link" href="https://maps.google.com/?q=Van+Speijkstraat+1+Den+Haag" target="_blank">Open in Maps ↗</a>
+            </div>
+          </div>
+          <div class="sh">Openingstijden</div>
+          <div class="hours-grid">
+            <div class="hour-card"><div class="hc-day">Dinsdag</div><div class="hc-time">19:30–00:00</div><div class="hc-note">HSB & clubavond</div></div>
+            <div class="hour-card"><div class="hc-day">Donderdag</div><div class="hc-time">19:30–00:00</div><div class="hc-note">HSB & clubavond</div></div>
+            <div class="hour-card"><div class="hc-day">Zaterdag</div><div class="hc-time">13:30–17:00</div><div class="hc-note">KNSB & snelschaken</div></div>
+          </div>
+          <div class="sh">Route</div>
+          <div class="dir-block">
+            <div class="dir-item"><div class="dir-icon">🚋</div><div><div class="dir-title">Openbaar vervoer</div><div class="dir-text">Tramlijn 17 halte <strong>Van Speijkstraat</strong> (Zoutmanstraat) of RandstadRail lijn 3. Beide via Den Haag CS. Tram 1 halte Vredespaleis ook op loopafstand.</div></div></div>
+            <div class="dir-item"><div class="dir-icon">🚲</div><div><div class="dir-title">Fiets & te voet</div><div class="dir-text">Zeeheldenkwartier, tussen Zoutmanstraat en Van der Spiegelstraat. Veilige <strong>fietsenstalling</strong> in de achtertuin — fiets via de voordeur naar binnen.</div></div></div>
+            <div class="dir-item"><div class="dir-icon">🚗</div><div><div class="dir-title">Auto</div><div class="dir-text">Overdag betaald parkeren. Gratis alternatief: Ambassadewijk (Tobias Asserlaan e.o.) — op zaterdagmiddag en doordeweeks na 17:00 gratis, ca. 10 min. lopen.</div></div></div>
+            <div class="dir-item"><div class="dir-icon">🚌</div><div><div class="dir-title">Bus</div><div class="dir-text">Lijnen 24 en 13, hoek Groot Hertoginnelaan / Laan van Meerdervoort.</div></div></div>
+          </div>
+          <div class="sh">Contactformulier</div>
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:22px 24px">
+            <div class="form-row-2"><div class="form-row" style="margin:0"><label>Naam</label><input type="text" placeholder="Uw naam"></div><div class="form-row" style="margin:0"><label>E-mail</label><input type="email" placeholder="uw@email.nl"></div></div>
+            <div class="form-row"><label>Onderwerp</label><select><option>Algemene vraag</option><option>Lid worden</option><option>Jeugd / wachtlijst</option><option>Competitie</option><option>Vrijwilligerswerk</option><option>Overig</option></select></div>
+            <div class="form-row"><label>Bericht</label><textarea placeholder="Uw bericht..."></textarea></div>
+            <div style="font-size:11px;color:var(--muted);margin-bottom:12px">Of mail direct: <a href="mailto:dd1852@gmail.com" style="color:var(--gold)">dd1852@gmail.com</a></div>
+            <button class="btn-g">Verstuur bericht</button>
+          </div>
+        </div>
+        <div>
+          <div class="scard">
+            <div class="scard-title">Contactgegevens</div>
+            <div class="irow"><div class="irow-lbl">E-mail</div><div class="irow-val"><a href="mailto:dd1852@gmail.com" style="color:var(--gold)">dd1852@gmail.com</a></div></div>
+            <div class="irow"><div class="irow-lbl">Adres</div><div class="irow-val">Van Speijkstraat 1<br>2518 EV Den Haag</div></div>
+            <div class="irow"><div class="irow-lbl">KNSB</div><div class="irow-val">Za 13:00</div></div>
+            <div class="irow"><div class="irow-lbl">HSB</div><div class="irow-val">Di / Do 19:45</div></div>
+          </div>
+          <div class="scard">
+            <div class="scard-title">Sociale media</div>
+            <div class="irow"><div class="irow-lbl">Facebook</div><div class="irow-val"><a href="https://facebook.com/groups/dd1852" target="_blank" style="color:var(--gold)">DD1852 ↗</a></div></div>
+            <div class="irow"><div class="irow-lbl">YouTube</div><div class="irow-val"><a href="https://youtube.com/user/DD1852" target="_blank" style="color:var(--gold)">DD1852 ↗</a></div></div>
+            <div class="irow"><div class="irow-lbl">Twitter/X</div><div class="irow-val"><a href="https://twitter.com/DD1852" target="_blank" style="color:var(--gold)">@DD1852 ↗</a></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LID WORDEN -->
+    <div class="view" id="conv-lid">
+      <div class="two-col">
+        <div>
+          <div class="sh">Waarom lid worden?</div>
+          <div class="voordelen-grid">
+            <div class="vd"><div class="vd-icon">♟</div><div><div class="vd-title">Drie vaste speelावonden</div><div class="vd-desc">Dinsdag, donderdag en zaterdag — altijd een tegenstander op jouw niveau.</div></div></div>
+            <div class="vd"><div class="vd-icon">🏆</div><div><div class="vd-title">Interne & externe competitie</div><div class="vd-desc">Clubkampioenschap, Van-Eekelen-beker, KNSB- en HSB-teams voor alle niveaus.</div></div></div>
+            <div class="vd"><div class="vd-icon">📚</div><div><div class="vd-title">Lessen & trainingsmateriaal</div><div class="vd-desc">Gestructureerde instructie voor beginners tot gevorderden. Jeugdprogramma met Stappenmethode.</div></div></div>
+            <div class="vd"><div class="vd-icon">🏛</div><div><div class="vd-title">Legendarische locatie</div><div class="vd-desc">Het Nationaal Schaakgebouw — FIDE-kantoor 1924–1944, Lasker en Euwe speelden hier.</div></div></div>
+            <div class="vd"><div class="vd-icon">⚡</div><div><div class="vd-title">Rapid & snelschaken</div><div class="vd-desc">First Tuesday Rapid maandelijks en wekelijks snelschaken op zaterdag.</div></div></div>
+            <div class="vd"><div class="vd-icon">🌍</div><div><div class="vd-title">Internationaal & toegankelijk</div><div class="vd-desc">Lessen in Nederlands én Engels. Welkom voor iedereen, van 5 jaar tot senior.</div></div></div>
+          </div>
+          <div class="sh">Contributie <small>Tarieven door club in te vullen</small></div>
+          <div class="price-grid">
+            <div class="price-card"><div class="pc-head"><div class="pc-cat">Jeugd</div><div class="pc-name">t/m 18 jaar</div></div><div class="pc-body"><div class="pc-price">PM</div><div class="pc-period">per seizoen</div><div class="pc-feat">Inclusief jeugdlessen</div><div class="pc-feat">Interne competitie</div><div class="pc-feat">Stappenwerkboek</div></div></div>
+            <div class="price-card featured"><div class="pc-head feat"><div class="pc-cat feat">Senioren</div><div class="pc-name feat">19–64 jaar</div></div><div class="pc-body"><div class="pc-price">PM</div><div class="pc-period">per seizoen</div><div class="pc-feat">Alle speeldagen</div><div class="pc-feat">Interne & externe competitie</div><div class="pc-feat">Trainingsmateriaal</div></div></div>
+            <div class="price-card"><div class="pc-head"><div class="pc-cat">Senioren</div><div class="pc-name">65+ jaar</div></div><div class="pc-body"><div class="pc-price">PM</div><div class="pc-period">per seizoen</div><div class="pc-feat">Alle speeldagen</div><div class="pc-feat">Interne & externe competitie</div><div class="pc-feat">Seniorenkorting</div></div></div>
+          </div>
+          <div class="note" style="margin-bottom:24px">Exacte contributiebedragen worden door de club aangevuld vóór publicatie.</div>
+          <div class="sh">Aanmelden</div>
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:22px 24px">
+            <div class="form-row-2"><div class="form-row" style="margin:0"><label>Voornaam</label><input type="text" placeholder="Voornaam"></div><div class="form-row" style="margin:0"><label>Achternaam</label><input type="text" placeholder="Achternaam"></div></div>
+            <div class="form-row"><label>E-mailadres</label><input type="email" placeholder="uw@email.nl"></div>
+            <div class="form-row"><label>Geboortedatum</label><input type="date"></div>
+            <div class="form-row"><label>Categorie</label><select><option>Senioren (19–64)</option><option>Jeugd (t/m 18)</option><option>65+</option></select></div>
+            <div class="form-row"><label>Schaakervaring</label><select><option>Beginner</option><option>Recreatief</option><option>Gevorderd (met KNSB-rating)</option><option>Sterk (boven 1800)</option></select></div>
+            <div class="form-row"><label>Opmerkingen</label><textarea placeholder="Bijv. vragen over jeugd, interesse in een team..." style="height:80px"></textarea></div>
+            <button class="btn-g" style="width:100%;padding:12px">Aanmelding versturen</button>
+          </div>
+        </div>
+        <div>
+          <div class="scard" style="background:var(--dark);border-color:var(--dark)">
+            <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:500">In het kort</div>
+            <div class="irow" style="border-color:rgba(255,255,255,0.07)"><div class="irow-lbl" style="color:rgba(255,255,255,0.4)">Opgericht</div><div class="irow-val" style="color:rgba(255,255,255,0.75)">1852</div></div>
+            <div class="irow" style="border-color:rgba(255,255,255,0.07)"><div class="irow-lbl" style="color:rgba(255,255,255,0.4)">Leden</div><div class="irow-val" style="color:rgba(255,255,255,0.75)">~172</div></div>
+            <div class="irow" style="border-color:rgba(255,255,255,0.07)"><div class="irow-lbl" style="color:rgba(255,255,255,0.4)">Leeftijd</div><div class="irow-val" style="color:rgba(255,255,255,0.75)">Vanaf 5 jaar</div></div>
+            <div class="irow" style="border-color:rgba(255,255,255,0.07)"><div class="irow-lbl" style="color:rgba(255,255,255,0.4)">Speeldagen</div><div class="irow-val" style="color:rgba(255,255,255,0.75)">Di · Do · Za</div></div>
+            <div class="irow" style="border-color:rgba(255,255,255,0.07)"><div class="irow-lbl" style="color:rgba(255,255,255,0.4)">Jeugd</div><div class="irow-val" style="color:rgba(255,255,255,0.75)">Wachtlijst actief</div></div>
+          </div>
+          <div class="scard">
+            <div class="scard-title">Vragen?</div>
+            <div class="irow"><div class="irow-lbl">E-mail</div><div class="irow-val"><a href="mailto:dd1852@gmail.com" style="color:var(--gold)">dd1852@gmail.com</a></div></div>
+            <div class="irow"><div class="irow-lbl">Of</div><div class="irow-val" style="color:var(--muted)">Kom langs op een speelmoment — iedereen welkom.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VRIJWILLIGERS -->
+    <div class="view" id="conv-vrij">
+      <div class="two-col">
+        <div>
+          <div class="ledendienst-banner">
+            <div class="lb-eye">Vrijwilligersbeleid · ledenraadpleging 13 maart</div>
+            <div class="lb-title">DD is niet alleen een plek om van te genieten, maar ook om aan bij te dragen</div>
+            <div class="lb-text">Het bestuur presenteert het eerste overzicht van ledenvacatures. Komend seizoen wil DD overstappen naar een systeem van <strong style="color:rgba(255,255,255,0.8)">ledendienst</strong>: elk lid levert jaarlijks circa 12 uur vrijwilligerswerk. De vervolgstappen worden gepresenteerd op de volgende ALV.</div>
+            <div class="lb-highlight"><div class="lb-num">~12</div><div class="lb-num-label"><strong>uur per jaar per lid</strong>passend bij ieders mogelijkheden</div></div>
+          </div>
+
+          <div class="sh">Vacatures <small>Seizoen 2025–2026</small></div>
+
+          <div class="vac-category">
+            <div class="cat-label">Bestuurlijk</div>
+            <div class="vac-row"><div class="vac-row-icon">🏛</div><div class="vac-row-main"><div class="vac-title">Bestuurslid (portefeuille nader te bepalen)</div><div class="vac-desc">Betrokken leden die willen meedenken over beleid. Portefeuilles worden op de ALV bepaald.</div></div><div class="vac-row-right"><span class="tag tag-open">Open</span><div class="vac-hours">±2–4 uur/maand</div></div></div>
+          </div>
+
+          <div class="vac-category">
+            <div class="cat-label">Jeugdafdeling</div>
+            <div class="vac-row"><div class="vac-row-icon">♟</div><div class="vac-row-main"><div class="vac-title">Jeugdtrainer</div><div class="vac-desc">Extra trainers dringend gezocht vanwege de wachtlijst. Les geven via Stappenmethode op di/wo.</div></div><div class="vac-row-right"><span class="tag tag-urgent">Urgent</span><div class="vac-hours">1–2 uur/week</div></div></div>
+            <div class="vac-row"><div class="vac-row-icon">🏆</div><div class="vac-row-main"><div class="vac-title">Tafelleider bij jeugdtoernooien</div><div class="vac-desc">Ouders en leden die willen helpen bij Grand Prix-toernooien. Geen schaakervaring vereist.</div></div><div class="vac-row-right"><span class="tag tag-open">Open</span><div class="vac-hours">Per toernooi</div></div></div>
+          </div>
+
+          <div class="vac-category">
+            <div class="cat-label">Organisatie & communicatie</div>
+            <div class="vac-row"><div class="vac-row-icon">⚖️</div><div class="vac-row-main"><div class="vac-title">Wedstrijdleider / arbiter</div><div class="vac-desc">Leiding geven aan interne competitiewedstrijden op zaterdagmiddag.</div></div><div class="vac-row-right"><span class="tag tag-open">Open</span><div class="vac-hours">3–4 uur/week · za</div></div></div>
+            <div class="vac-row"><div class="vac-row-icon">💻</div><div class="vac-row-main"><div class="vac-title">Webmaster / webredacteur</div><div class="vac-desc">Website actueel houden: nieuws, uitslagen, agenda. Geen programmeerervaring vereist.</div></div><div class="vac-row-right"><span class="tag tag-open">Open</span><div class="vac-hours">1–2 uur/week</div></div></div>
+            <div class="vac-row"><div class="vac-row-icon">📸</div><div class="vac-row-main"><div class="vac-title">Fotograaf & verslaggever</div><div class="vac-desc">Foto's en verslagen van toernooien en clubavonden voor website en sociale media.</div></div><div class="vac-row-right"><span class="tag tag-open">Open</span><div class="vac-hours">Incidenteel</div></div></div>
+          </div>
+
+          <div class="sh">Aanmelden als vrijwilliger</div>
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:8px;padding:22px 24px">
+            <div class="form-row-2"><div class="form-row" style="margin:0"><label>Voornaam</label><input type="text" placeholder="Voornaam"></div><div class="form-row" style="margin:0"><label>Achternaam</label><input type="text" placeholder="Achternaam"></div></div>
+            <div class="form-row"><label>E-mailadres</label><input type="email" placeholder="uw@email.nl"></div>
+            <div class="form-row"><label>Rol</label><select><option>Bestuurslid</option><option>Jeugdtrainer</option><option>Tafelleider</option><option>Wedstrijdleider</option><option>Webmaster</option><option>Fotograaf & verslaggever</option><option>Algemeen (12 uur/jaar)</option><option>Anders</option></select></div>
+            <div class="form-row"><label>Ben je lid van DD?</label><select><option>Ja</option><option>Nee, maar ik word graag lid</option><option>Ik ben ouder van een jeugdlid</option><option>Nee — alleen vrijwilligerswerk</option></select></div>
+            <div class="form-row"><label>Motivatie</label><textarea placeholder="Vertel kort wat je wil bijdragen..."></textarea></div>
+            <button class="btn-g" style="width:100%;padding:12px">Aanmelding versturen</button>
+          </div>
+        </div>
+        <div>
+          <div class="scard" style="background:var(--dark);border-color:var(--dark)">
+            <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;font-weight:500">Contact</div>
+            <div style="font-size:13px;font-weight:500;color:#fff;margin-bottom:4px">Het bestuur van DD</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:14px;line-height:1.6">Voor vragen over vacatures en vrijwilligerswerk</div>
+            <a href="mailto:dd1852@gmail.com" class="btn-g" style="font-size:11px;padding:7px 14px">dd1852@gmail.com</a>
+          </div>
+          <div class="scard">
+            <div class="scard-title">Ledendienst</div>
+            <div class="irow"><div class="irow-lbl">Inzet</div><div class="irow-val">~12 uur per jaar</div></div>
+            <div class="irow"><div class="irow-lbl">Wie</div><div class="irow-val">Elk lid (+ ouders jeugd)</div></div>
+            <div class="irow"><div class="irow-lbl">Raadpleging</div><div class="irow-val">13 maart 2026</div></div>
+            <div class="irow"><div class="irow-lbl">Vervolgstap</div><div class="irow-val">Presentatie op ALV</div></div>
+          </div>
+          <div class="scard" style="background:rgba(200,168,75,0.06);border-color:rgba(200,168,75,0.18)">
+            <div class="scard-title">Maatschappelijke stage</div>
+            <div style="font-size:12px;color:var(--muted);line-height:1.7">Vrijwilligerswerk bij DD kan worden ingezet als maatschappelijke stage voor scholieren. Neem contact op voor de mogelijkheden.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /wrap -->
+  <footer>
+    <div><strong>Discendo Discimus · Den Haag</strong> · Opgericht 1852</div>
+    <div class="flinks"><a href="mailto:dd1852@gmail.com">dd1852@gmail.com</a><a href="#">Privacy</a></div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════ -->
+<script>
+// Page navigation
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('on'); });
+  document.querySelectorAll('.nav-links a').forEach(function(a){ a.classList.remove('active'); });
+  document.getElementById('page-' + id).classList.add('on');
+  var el = document.getElementById('nav-' + id);
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// Competitie tabs
+function cTab(id) {
+  ['knsb','hsb','intern'].forEach(function(t){
+    document.getElementById('cv-' + t).classList.remove('on');
+    document.getElementById('ctab-' + t).classList.remove('on');
+  });
+  document.getElementById('cv-' + id).classList.add('on');
+  document.getElementById('ctab-' + id).classList.add('on');
+}
+
+// Rating tabs
+function rTab(id) {
+  ['klassiek','rapid','blitz'].forEach(function(t){
+    document.getElementById('rv-' + t).classList.remove('on');
+    document.getElementById('rtab-' + t).classList.remove('on');
+  });
+  document.getElementById('rv-' + id).classList.add('on');
+  document.getElementById('rtab-' + id).classList.add('on');
+}
+
+// Contact tabs
+function conTab(id) {
+  ['contact','lid','vrij'].forEach(function(t){
+    document.getElementById('conv-' + t).classList.remove('on');
+    document.getElementById('contab-' + t).classList.remove('on');
+  });
+  document.getElementById('conv-' + id).classList.add('on');
+  document.getElementById('contab-' + id).classList.add('on');
+}
+
+// Leer schaken — topic filter
+function filtLeer(tp, btn) {
+  document.querySelectorAll('#leer-filters .fb').forEach(function(b){ b.classList.remove('on'); });
+  btn.classList.add('on');
+  applyLeerFilter();
+}
+
+// Leer schaken — level filter
+function setLevel(lv, btn) {
+  document.querySelectorAll('.lpill').forEach(function(b){ b.classList.remove('on'); });
+  btn.classList.add('on');
+  applyLeerFilter();
+}
+
+function applyLeerFilter() {
+  var activeTpBtn = document.querySelector('#leer-filters .fb.on');
+  var activeLvBtn = document.querySelector('.lpill.on');
+  var tp = activeTpBtn ? activeTpBtn.textContent.trim().toLowerCase() : 'all';
+  var lv = activeLvBtn ? activeLvBtn.textContent.replace(/[♟♞♛]/g,'').trim().toLowerCase() : 'all';
+  tp = tp === 'alle lessen' ? 'all' : tp;
+  lv = lv === 'alle niveaus' ? 'all' : lv;
+
+  document.querySelectorAll('#vgrid .vc').forEach(function(card){
+    var cardTp = card.dataset.tp;
+    var cardLv = card.dataset.lv;
+    var tpOk = tp === 'all' || cardTp === tp;
+    var lvOk = lv === 'all' || cardLv === lv;
+    card.style.display = (tpOk && lvOk) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
